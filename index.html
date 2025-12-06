@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio Rido Adi Iksanto</title>
+
+  <!-- Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Reset & dasar ====== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background:#f2f2f2;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      padding-bottom:40px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ====== Header ====== */
+    header {
+      background: url("gambar/bc 3.jpg") center/cover no-repeat;
+      color: #fff;
+      height: 48vh;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      position:relative;
+      padding: 28px 16px;
+    }
+
+    header .hero-inner {
+      width:100%;
+      max-width:1100px;
+      padding: 20px;
+      background: rgba(0,0,0,0.32);
+      border-radius: 10px;
+      text-align:center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    header p.sub {
+      font-size:14px;
+      opacity:0.95;
+    }
+
+    /* ====== Menu ====== */
+    .menu-btn {
+      position:absolute;
+      top:16px;
+      left:16px;
+      z-index:30;
+      font-size:28px;
+      color:#fff;
+      cursor:pointer;
+      background: rgba(0,0,0,0.25);
+      padding:8px 12px;
+      border-radius:8px;
+    }
+
+    .dropdown-menu {
+      position:absolute;
+      top:64px;
+      left:16px;
+      width:220px;
+      background:#fff;
+      box-shadow:0 6px 20px rgba(0,0,0,0.12);
+      border-radius:10px;
+      display:none;
+      z-index:40;
+      overflow:hidden;
+    }
+    .dropdown-menu a {
+      display:block;
+      padding:12px 14px;
+      color:#1a73e8;
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      font-size:14px;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+
+    /* ====== Panel umum ====== */
+    .slide-panel {
+      width:100%;
+      max-width:1000px;
+      margin:18px auto;
+      background:#fff;
+      padding:18px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      display:none; /* ditampilkan via JS */
+    }
+
+    .slide-panel.active { display:block; }
+
+    h2 {
+      font-size:20px;
+      margin-bottom:12px;
+      text-align:center;
+      margin-top:0px;
+      margin-bottom:0px;
+    }
+
+    .center-img {
+      display:block;
+      margin: 12px auto;
+      max-width:100%;
+      height:auto;
+      border-radius:8px;
+    }
+
+    /* ====== BIODATA GRID ====== */
+    .biodata {
+      display:grid;
+      grid-template-columns: 140px 12px 1fr;
+      gap:8px 12px;
+      align-items:start;
+      background:#fafafa;
+      padding:14px;
+      border-radius:8px;
+      font-size:15px;
+    }
+    .biodata .section-title {
+      grid-column:1 / -1;
+      font-weight:700;
+      font-size:16px;
+      margin-bottom:6px;
+    }
+    .biodata .label {
+      font-weight:600;
+      color:#2b2b2b;
+      padding-left:6px;
+    }
+    .biodata .colon { text-align:right; color:#444; }
+    .biodata .value { white-space:pre-line; color:#333; }
+
+    /* ====== P & list styling ====== */
+    p { margin-bottom:12px; font-size:15px; color:#333;text-indent: 1cm; text-align: justify; }
+    ul { margin-left:16px; margin-bottom:12px; }
+    li { margin-bottom:8px; font-size:15px; color:#333; }
+
+    /* ====== EXPERIENCE SLIDER ====== */
+    #panel-pengalaman { position:relative; overflow:hidden; padding:0; }
+    .experience-wrap { padding:20px; }
+    .experience-slider {
+      display:flex;
+      transition: transform .42s ease;
+      width:100%;
+      will-change:transform;
+    }
+    .exp-slide {
+      flex: 0 0 100%;
+      padding:6px 12px;
+      box-sizing:border-box;
+    }
+    .exp-slide h3 { font-size:18px; margin-bottom:8px; text-align:left; }
+    .exp-slide img { max-width:420px; width:100%; height:auto; display:block; margin:8px auto 14px; border-radius:8px; }
+
+    .exp-controls {
+      position:absolute;
+      top:50%;
+      left:0;
+      width:100%;
+      transform:translateY(-50%);
+      display:flex;
+      justify-content:space-between;
+      padding:0 8px;
+      pointer-events:none;
+    }
+    .exp-controls button {
+      pointer-events:auto;
+      background: rgba(0,0,0,0.55);
+      border: none;
+      color: #fff;
+      font-size:22px;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* ====== SKILL LIST (perbaikan struktur) ====== */
+    .skills-list { display:block; margin-top:6px; }
+    .skill-item { margin-bottom:12px; }
+    .skill-item .skill-title { font-weight:600; margin-bottom:4px; }
+    .skill-item .skill-desc { font-size:14px; color:#444; margin-left:6px; }
+
+    /* ====== SERTIFIKAT ====== */
+    .sertifikat-item { background:#f7f7f7; padding:12px; border-radius:8px; margin-bottom:16px; box-shadow:0 4px 10px rgba(0,0,0,0.03); }
+    .sertifikat-item h3 { margin-bottom:8px; font-size:16px; }
+
+    /* ====== KONTAK ====== */
+    .contact-item { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .contact-item img { width:28px; height:28px; object-fit:contain; }
+    .contact-item a { color:#1a73e8; font-weight:500; }
+
+    /* ====== FOOTER ====== */
+    footer { text-align:center; margin-top:24px; color:#fff; background:#8a95a3; padding:12px; border-radius:8px; width:100%; max-width:1000px; margin-left:auto; margin-right:auto; }
+
+    /* ====== Responsive ====== */
+    @media (max-width:880px) {
+      header h1 { font-size:20px; }
+      .biodata { grid-template-columns: 120px 10px 1fr; font-size:14px; }
+      .exp-slide img { max-width:340px; }
+    }
+
+    @media (max-width:600px) {
+      header { height:36vh; padding:18px; }
+      header h1 { font-size:18px; }
+      .menu-btn { font-size:24px; padding:6px 10px; }
+      .dropdown-menu { left:12px; top:56px; width:170px; }
+      .slide-panel { margin:12px 12px; padding:14px; }
+      .biodata { grid-template-columns: 1fr; grid-auto-rows: auto; gap:6px; }
+      .biodata .section-title { padding-bottom:6px; }
+      .biodata .label { padding-left:0; }
+      .biodata .colon { display:none; }
+      .exp-controls button { width:40px; height:40px; font-size:20px; }
+      p, li { font-size:14px; }
+      h2 { font-size:18px; }
+      .exp-slide img { max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <div class="dropdown-menu" id="dropdownMenu" aria-hidden="true">
+      <a href="#" data-target="data-diri">Biodata Diri</a>
+      <a href="#" data-target="panel-pengalaman">Pengalaman</a>
+      <a href="#" data-target="panel-skill">Keterampilan</a>
+      <a href="#" data-target="panel-sertifikat">Sertifikat</a>
+      <a href="#" data-target="panel-kontak">Kontak</a>
+    </div>
+
+
+  </header>
+
+  <!-- PANEL DATA DIRI -->
+  <section class="slide-panel active" id="data-diri">
+    <h2>Biodata Diri</h2>
+
+    <img src="gambar/foto rido.jpg" alt="Foto Rido" class="center-img" style="max-width:150px; border-radius:8px;">
+
+    <div class="biodata" aria-label="Biodata">
+      <div class="section-title">I. Data Diri</div>
+
+      <div class="label">Nama</div>
+      <div class="colon">:</div>
+      <div class="value">Rido Adi Iksanto</div>
+
+      <div class="label">Tempat, Tanggal Lahir</div>
+      <div class="colon">:</div>
+      <div class="value">Banyumas, 1 Agustus 2003</div>
+
+      <div class="label">Alamat</div>
+      <div class="colon">:</div>
+      <div class="value">RT 10 /RW 02
+Desa Wlahar-Wetan
+Kec. Kalibagor, Kab. Banyumas</div>
+
+      <div class="label">E-mail</div>
+      <div class="colon">:</div>
+      <div class="value">ridoiksanto03@gmail.com</div>
+
+      <div class="label">No. Telp</div>
+      <div class="colon">:</div>
+      <div class="value">0813-2525-3679</div>
+
+      <div class="label">Jenis Kelamin</div>
+      <div class="colon">:</div>
+      <div class="value">Laki-laki</div>
+
+      <div class="label">Agama</div>
+      <div class="colon">:</div>
+      <div class="value">Islam</div>
+    </div>
+
+    <div class="biodata" style="margin-top:14px;">
+      <div class="section-title">II. Riwayat Pendidikan</div>
+
+      <div class="label">2011-2016</div>
+      <div class="colon">:</div>
+      <div class="value">SD Negeri Wlahar-wetan</div>
+
+      <div class="label">2016-2019</div>
+      <div class="colon">:</div>
+      <div class="value">SMP Negeri 2 Kalibagor</div>
+
+      <div class="label">2019-2022</div>
+      <div class="colon">:</div>
+      <div class="value">SMK Negeri 2 Banyumas</div>
+
+      <div class="label">2022-Sekarang</div>
+      <div class="colon">:</div>
+      <div class="value">Universitas Nahdlatul Ulama Purwokerto</div>
+    </div>
+  </section>
+
+  <!-- PANEL PENGALAMAN -->
+  <section class="slide-panel" id="panel-pengalaman" aria-labelledby="Pengalaman">
+    <div class="experience-wrap">
+      <h2>Pengalaman</h2>
+
+      <div class="experience-slider" id="expSlider">
+        <!-- Slide 1 -->
+        <article class="exp-slide" aria-label="Magang BRIN">
+          <h2>Magang Riset BRIN – KST Soekarno Cibinong</h2>
+          <img src="gambar/gedung brin.jpeg" alt="Gedung BRIN">
+        <p>Saya mengikuti program magang riset MBKM di Badan Riset dan Inovasi Nasional (BRIN) selama Agustus 2025 hingga Januari 2026, berlokasi di Gedung Laboratorium Penginderaan Jauh, KST Soekarno Cibinong. Saya ditempatkan pada Kelompok Riset Matematika, Biologi, dan Dinamika Lingkungan di bawah Pusat Riset Komputasi (PRK), Organisasi Riset Elektronika dan Informatika (OREI).</p>
+        <p>Topik riset yang saya kerjakan adalah pemetaan Zona Penangkapan Ikan Pelagis (ZPPIP) di WPPNRI 712 (Laut Jawa) menggunakan data suhu permukaan laut (SST) satelit Aqua MODIS. Pengolahan data dilakukan melalui ArcGIS 10.8 dengan menerapkan Metode Cayula–Cornillon (1992) untuk deteksi thermal front sebagai indikator penting penentuan daerah potensi penangkapan ikan.</p>
+        <p>Selama magang, saya memperoleh pengalaman dalam pengolahan citra satelit, analisis spasial, pemodelan matematika, penerapan algoritma deteksi tepi, serta analisis dinamika lingkungan perairan. Pengalaman ini memperkuat pemahaman saya mengenai penginderaan jauh dan pemanfaatan data spasial untuk mendukung kajian kelautan dan perikanan.</p>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="exp-slide" aria-label="Magang BPS">
+          <h2>Magang BPS Kabupaten Banyumas</h2>
+          <img src="gambar/gedung bps.jpg" alt="Gedung BPS">
+            <p>Selama melaksanakan magang di Badan Pusat Statistik (BPS) Kabupaten Banyumas, saya terlibat dalam berbagai kegiatan yang mendukung proses pengolahan data statistik daerah. BPS sebagai lembaga penyedia data resmi memberikan kesempatan bagi mahasiswa untuk memahami alur kerja statistik, mulai dari pengarsipan, pengolahan data, hingga penyusunan publikasi. Melalui kegiatan ini, saya memperoleh gambaran langsung mengenai bagaimana data dikumpulkan, dikelola, dan digunakan sebagai dasar perencanaan pembangunan daerah.</p>
+            <p>Dalam pelaksanaan magang, saya mendapatkan beberapa tugas utama, antara lain pengarsipan data keuangan, input data Potensi Desa (Podes), penyuntingan e-book publikasi, pengolahan data Survei Ubinan Padi 2024, serta rekapitulasi keuangan melalui aplikasi Back Office Selindo (BOS). Berbagai tugas tersebut menuntut ketelitian, kecepatan, serta kemampuan memahami struktur data yang digunakan dalam kegiatan statistik.</p>
+            <p>Pengalaman ini memberikan saya pemahaman yang lebih luas mengenai proses pengelolaan data statistik pemerintah. Selain itu, magang ini meningkatkan keterampilan administrasi, ketelitian dalam bekerja, serta penguasaan aplikasi pengolahan data yang penting untuk mendukung pekerjaan di bidang statistik dan analisis data.</p>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="exp-slide" aria-label="Studi Independen CADFEM">
+          <h2>Studi Independen – PT CADFEM</h2>
+          <img src="gambar/cadfem1.png" alt="CADFEM">
+        <p>PT CADFEM Simulation Technology Indonesia adalah perwakilan resmi CADFEM International yang menyediakan solusi simulasi teknik berbasis Computer-Aided Engineering (CAE) di Indonesia. Melalui penyediaan perangkat lunak ANSYS, layanan konsultasi, pelatihan, dukungan teknis, serta kolaborasi riset, CADFEM membantu praktisi dan institusi memahami serta menyelesaikan permasalahan rekayasa melalui pendekatan simulasi numerik.</p>
+        <p>Dalam kegiatan studi independen, saya mengikuti Computational Fluid Dynamics (CFD) Learning Track, sebuah program pembelajaran yang berfokus pada pemahaman dinamika fluida dan penerapannya menggunakan Ansys Fluent. Program ini mencakup materi fundamental fluida, persamaan pengendali (governing equations), analisis kesebangunan (similarity), serta topik lanjutan seperti laminar flows, boundary layer, dan dasar-dasar turbulent flows. Pembelajaran berlangsung dua kali seminggu melalui sesi daring bersama mentor.</p>
+        <p>Selama program berlangsung, saya memperoleh kompetensi dalam pemodelan dan simulasi fluida, geometry preprocessing, pembuatan mesh, pemilihan model turbulensi, serta interpretasi hasil simulasi. Peserta juga mengikuti International Certification Exam untuk sertifikasi "Foundations in Fluid Dynamics using Ansys Fluent" dan menyelesaikan capstone project, di mana kelompok saya mengerjakan analisis aerodinamika roket subsonik. Program ini memberikan pemahaman teoretis dan praktis yang kuat terkait pemanfaatan simulasi numerik dalam rekayasa teknik.</p>
+        </article>
+      </div>
+
+      <div class="exp-controls" aria-hidden="true">
+        <button id="prev-exp" aria-label="Sebelumnya">❮</button>
+        <button id="next-exp" aria-label="Berikutnya">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL KETERAMPILAN -->
+  <section class="slide-panel" id="panel-skill">
+    <h2>Keterampilan</h2>
+
+    <div class="skills-list">
+      <div class="skill-item">
+        <div class="skill-title">Maple</div>
+        <div class="skill-desc">Menguasai pemodelan matematika & simulasi numerik, aplikasi dalam studi penyebaran penyakit.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-title">Microsoft Excel & Word</div>
+        <div class="skill-desc">Terampil dalam pengolahan data dan penyusunan laporan riset.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-title">ANSYS Fluent</div>
+        <div class="skill-desc">Saya memiliki pemahaman dasar dan sedikit menguasai simulasi CFD menggunakan ANSYS Fluent berkat pengalaman mengikuti Studi Independen di PT CADFEM Simulation Technology Indonesia.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-title">ArcGIS 10.8</div>
+        <div class="skill-desc">Saya terampil menggunakan ArcGIS 10.8 untuk mengolah data satelit suhu permukaan laut dalam mendeteksi thermal front serta menyusun peta persebaran titik ZPPIP berdasarkan hasil deteksi tersebut.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-title">SPSS</div>
+        <div class="skill-desc">Analisis statistik lanjutan untuk penelitian kuantitatif.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL SERTIFIKAT -->
+  <section class="slide-panel" id="panel-sertifikat">
+    <h2>Sertifikat</h2>
+
+    <div class="sertifikat-item">
+      <h3>Ansys Associate Certification: Fluid Dynamics (Fluent)</h3>
+      <embed src="sertif/sertifikat internasional CFD.pdf" type="application/pdf" width="100%" height="420px">
+    </div>
+
+    <div class="sertifikat-item">
+      <h3>Sertifikat MSIB Batch 7 by PT CADFEM</h3>
+      <embed src="sertif/sertifikat CADFEM.pdf" type="application/pdf" width="100%" height="420px">
+    </div>
+
+    <div class="sertifikat-item">
+      <h3>Sertifikat MSIB Batch 7</h3>
+      <embed src="sertif/msib 7.pdf" type="application/pdf" width="100%" height="420px">
+    </div>
+
+    <div class="sertifikat-item">
+      <h3>Sertifikat Magang BPS Kab. Banyumas</h3>
+      <embed src="sertif/sertifikat bps.pdf" type="application/pdf" width="100%" height="420px">
+    </div>
+  </section>
+
+  <!-- PANEL KONTAK -->
+  <section class="slide-panel" id="panel-kontak">
+    <h2>Kontak</h2>
+
+    <div class="contact-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+      <a href="https://instagram.com/ridoiksanto18" target="_blank" rel="noopener">@ridoiksanto18</a>
+    </div>
+
+    <div class="contact-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn">
+      <a href="https://www.linkedin.com/in/ridoadi" target="_blank" rel="noopener">Rido Adi Iksanto</a>
+    </div>
+
+    <div class="contact-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/552/552486.png" alt="Email">
+      <a href="mailto:ridoiksanto03@gmail.com">ridoiksanto03@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Rido Adi Iksanto
+  </footer>
+
+  <script>
+    (function () {
+      // ====== Helpers & initial state ======
+      const menuBtn = document.getElementById('menuBtn');
+      const dropdown = document.getElementById('dropdownMenu');
+      const panelLinks = dropdown.querySelectorAll('a[data-target]');
+      const panels = document.querySelectorAll('.slide-panel');
+
+      // Show default panel (data-diri)
+      function showPanelById(id) {
+        panels.forEach(p => p.classList.remove('active'));
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+        // hide dropdown on selection (mobile)
+        dropdown.style.display = 'none';
+        dropdown.setAttribute('aria-hidden', 'true');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Menu toggle
+      menuBtn.addEventListener('click', function () {
+        const isShown = dropdown.style.display === 'block';
+        dropdown.style.display = isShown ? 'none' : 'block';
+        dropdown.setAttribute('aria-hidden', isShown ? 'true' : 'false');
+      });
+
+      // Links in dropdown
+      panelLinks.forEach(a => {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          const id = this.getAttribute('data-target');
+          showPanelById(id);
+        });
+      });
+
+      // Close dropdown if click outside
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
+          dropdown.style.display = 'none';
+          dropdown.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // ====== Slider logic ======
+      const slider = document.getElementById('expSlider');
+      const slides = slider ? slider.querySelectorAll('.exp-slide') : [];
+      let index = 0;
+
+      function updateSlider() {
+        if (!slider) return;
+        const w = slider.clientWidth;
+        slider.style.transform = `translateX(-${index * w}px)`;
+      }
+
+      // Use offset percent instead of px for better resizing handling:
+      function updateSliderPercent() {
+        const shift = index * (100);
+        slider.style.transform = `translateX(-${shift}%)`;
+      }
+
+      // Prev / Next
+      const prevBtn = document.getElementById('prev-exp');
+      const nextBtn = document.getElementById('next-exp');
+
+      if (prevBtn && nextBtn && slides.length) {
+        prevBtn.addEventListener('click', function () {
+          index = (index - 1 + slides.length) % slides.length;
+          updateSliderPercent();
+        });
+        nextBtn.addEventListener('click', function () {
+          index = (index + 1) % slides.length;
+          updateSliderPercent();
+        });
+        // ensure slider width layout correct on resize
+        window.addEventListener('resize', updateSliderPercent);
+        // initial pos
+        updateSliderPercent();
+      }
+
+      // Make slider swipable (touch)
+      (function makeSwipeable() {
+        if (!slider) return;
+        let startX = 0, currentX = 0, dragging = false;
+        slider.addEventListener('touchstart', function (e) {
+          startX = e.touches[0].clientX;
+          dragging = true;
+        }, {passive:true});
+        slider.addEventListener('touchmove', function (e) {
+          if (!dragging) return;
+          currentX = e.touches[0].clientX;
+        }, {passive:true});
+        slider.addEventListener('touchend', function () {
+          if (!dragging) return;
+          const dx = currentX - startX;
+          if (dx > 50) { index = Math.max(0, index - 1); }
+          else if (dx < -50) { index = Math.min(slides.length - 1, index + 1); }
+          updateSliderPercent();
+          dragging = false;
+          startX = currentX = 0;
+        });
+      })();
+
+      // Accessibility: allow arrow keys to control slider when panel visible
+      document.addEventListener('keydown', function (e) {
+        if (!document.getElementById('panel-pengalaman').classList.contains('active')) return;
+        if (e.key === 'ArrowLeft') { prevBtn && prevBtn.click(); }
+        if (e.key === 'ArrowRight') { nextBtn && nextBtn.click(); }
+      });
+
+      // On first load, show data-diri
+      showPanelById('data-diri');
+
+      // Ensure images don't overflow when a slide is shown initially
+      window.addEventListener('load', updateSliderPercent);
+      window.addEventListener('resize', updateSliderPercent);
+
+    })();
+  </script>
+</body>
+</html>
